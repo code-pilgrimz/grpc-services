@@ -1,3 +1,4 @@
 - off-by-one, fixed
 - check perf here
 - revisit later
+- left a note for myself
