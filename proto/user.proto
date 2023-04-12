@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package user;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/user";
+
+message User {
+  int64 id = 1;
+  string email = 2;
+  string full_name = 3;
+  bool is_active = 4;
+  string hashed_password = 5;
+}
+
+message ListUserRequest { int32 limit = 1; }
+message ListUserResponse { repeated User items = 1; }
+message GetUserRequest { int64 id = 1; }
+
+service UserService {
+  rpc List(ListUserRequest) returns (ListUserResponse);
+  rpc Get(GetUserRequest) returns (User);
+}
