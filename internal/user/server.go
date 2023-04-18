@@ -1,0 +1,14 @@
+package user
+
+import "context"
+
+// UserServer implements the generated UserService.
+type UserServer struct{}
+
+func (s *UserServer) List(ctx context.Context, limit int32) ([]int64, error) {
+	return nil, nil
+}
+
+func (s *UserServer) Get(ctx context.Context, id int64) (int64, error) {
+	return id, nil
+}
