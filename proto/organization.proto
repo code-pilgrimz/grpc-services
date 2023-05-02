@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package organization;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/organization";
+
+message Organization {
+  int64 id = 1;
+  string name = 2;
+  string slug = 3;
+  string plan = 4;
+  int64 seats = 5;
+}
+
+message ListOrganizationRequest { int32 limit = 1; }
+message ListOrganizationResponse { repeated Organization items = 1; }
+message GetOrganizationRequest { int64 id = 1; }
+
+service OrganizationService {
+  rpc List(ListOrganizationRequest) returns (ListOrganizationResponse);
+  rpc Get(GetOrganizationRequest) returns (Organization);
+}
