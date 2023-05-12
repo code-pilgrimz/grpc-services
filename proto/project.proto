@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package project;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/project";
+
+message Project {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  string status = 4;
+  bool archived = 5;
+}
+
+message ListProjectRequest { int32 limit = 1; }
+message ListProjectResponse { repeated Project items = 1; }
+message GetProjectRequest { int64 id = 1; }
+
+service ProjectService {
+  rpc List(ListProjectRequest) returns (ListProjectResponse);
+  rpc Get(GetProjectRequest) returns (Project);
+}
