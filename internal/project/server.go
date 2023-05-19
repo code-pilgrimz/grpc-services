@@ -1,0 +1,14 @@
+package project
+
+import "context"
+
+// ProjectServer implements the generated ProjectService.
+type ProjectServer struct{}
+
+func (s *ProjectServer) List(ctx context.Context, limit int32) ([]int64, error) {
+	return nil, nil
+}
+
+func (s *ProjectServer) Get(ctx context.Context, id int64) (int64, error) {
+	return id, nil
+}
