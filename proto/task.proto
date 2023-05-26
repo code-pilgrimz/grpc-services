@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package task;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/task";
+
+message Task {
+  int64 id = 1;
+  string title = 2;
+  int64 priority = 3;
+  bool done = 4;
+  string due_date = 5;
+}
+
+message ListTaskRequest { int32 limit = 1; }
+message ListTaskResponse { repeated Task items = 1; }
+message GetTaskRequest { int64 id = 1; }
+
+service TaskService {
+  rpc List(ListTaskRequest) returns (ListTaskResponse);
+  rpc Get(GetTaskRequest) returns (Task);
+}
