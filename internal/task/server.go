@@ -1,0 +1,14 @@
+package task
+
+import "context"
+
+// TaskServer implements the generated TaskService.
+type TaskServer struct{}
+
+func (s *TaskServer) List(ctx context.Context, limit int32) ([]int64, error) {
+	return nil, nil
+}
+
+func (s *TaskServer) Get(ctx context.Context, id int64) (int64, error) {
+	return id, nil
+}
