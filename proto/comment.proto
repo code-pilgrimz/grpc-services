@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package comment;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/comment";
+
+message Comment {
+  int64 id = 1;
+  string body = 2;
+  int64 author_id = 3;
+  bool edited = 4;
+}
+
+message ListCommentRequest { int32 limit = 1; }
+message ListCommentResponse { repeated Comment items = 1; }
+message GetCommentRequest { int64 id = 1; }
+
+service CommentService {
+  rpc List(ListCommentRequest) returns (ListCommentResponse);
+  rpc Get(GetCommentRequest) returns (Comment);
+}
