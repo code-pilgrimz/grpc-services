@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package tag;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/tag";
+
+message Tag {
+  int64 id = 1;
+  string label = 2;
+  string color = 3;
+}
+
+message ListTagRequest { int32 limit = 1; }
+message ListTagResponse { repeated Tag items = 1; }
+message GetTagRequest { int64 id = 1; }
+
+service TagService {
+  rpc List(ListTagRequest) returns (ListTagResponse);
+  rpc Get(GetTagRequest) returns (Tag);
+}
