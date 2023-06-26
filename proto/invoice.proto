@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package invoice;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/invoice";
+
+message Invoice {
+  int64 id = 1;
+  string number = 2;
+  double amount = 3;
+  string currency = 4;
+  bool paid = 5;
+}
+
+message ListInvoiceRequest { int32 limit = 1; }
+message ListInvoiceResponse { repeated Invoice items = 1; }
+message GetInvoiceRequest { int64 id = 1; }
+
+service InvoiceService {
+  rpc List(ListInvoiceRequest) returns (ListInvoiceResponse);
+  rpc Get(GetInvoiceRequest) returns (Invoice);
+}
