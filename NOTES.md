@@ -48,3 +48,4 @@
 - check perf here
 - tidy up
 - off-by-one, fixed
+- check perf here
