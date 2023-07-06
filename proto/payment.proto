@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package payment;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/payment";
+
+message Payment {
+  int64 id = 1;
+  double amount = 2;
+  string provider = 3;
+  string status = 4;
+  string reference = 5;
+}
+
+message ListPaymentRequest { int32 limit = 1; }
+message ListPaymentResponse { repeated Payment items = 1; }
+message GetPaymentRequest { int64 id = 1; }
+
+service PaymentService {
+  rpc List(ListPaymentRequest) returns (ListPaymentResponse);
+  rpc Get(GetPaymentRequest) returns (Payment);
+}
