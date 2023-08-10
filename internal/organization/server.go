@@ -24,3 +24,4 @@ func (s *OrganizationServer) Get(ctx context.Context, id int64) (int64, error) {
 // tidy up
 // TODO clean this
 // minor wording
+// tidy up
