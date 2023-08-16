@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package webhook;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/webhook";
+
+message Webhook {
+  int64 id = 1;
+  string url = 2;
+  string event = 3;
+  bool active = 4;
+  string secret = 5;
+}
+
+message ListWebhookRequest { int32 limit = 1; }
+message ListWebhookResponse { repeated Webhook items = 1; }
+message GetWebhookRequest { int64 id = 1; }
+
+service WebhookService {
+  rpc List(ListWebhookRequest) returns (ListWebhookResponse);
+  rpc Get(GetWebhookRequest) returns (Webhook);
+}
