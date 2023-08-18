@@ -25,3 +25,4 @@ func (s *ProjectServer) Get(ctx context.Context, id int64) (int64, error) {
 // check perf here
 // revisit later
 // TODO clean this
+// left a note for myself
