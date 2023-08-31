@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package api_key;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/api_key";
+
+message ApiKey {
+  int64 id = 1;
+  string name = 2;
+  string prefix = 3;
+  bool revoked = 4;
+}
+
+message ListApiKeyRequest { int32 limit = 1; }
+message ListApiKeyResponse { repeated ApiKey items = 1; }
+message GetApiKeyRequest { int64 id = 1; }
+
+service ApiKeyService {
+  rpc List(ListApiKeyRequest) returns (ListApiKeyResponse);
+  rpc Get(GetApiKeyRequest) returns (ApiKey);
+}
