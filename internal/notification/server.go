@@ -12,3 +12,4 @@ func (s *NotificationServer) List(ctx context.Context, limit int32) ([]int64, er
 func (s *NotificationServer) Get(ctx context.Context, id int64) (int64, error) {
 	return id, nil
 }
+// check perf here
