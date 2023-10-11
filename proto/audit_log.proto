@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package audit_log;
+option go_package = "github.com/code-pilgrimz/grpc-services/gen/audit_log";
+
+message AuditLog {
+  int64 id = 1;
+  string action = 2;
+  int64 actor_id = 3;
+  string target = 4;
+}
+
+message ListAuditLogRequest { int32 limit = 1; }
+message ListAuditLogResponse { repeated AuditLog items = 1; }
+message GetAuditLogRequest { int64 id = 1; }
+
+service AuditLogService {
+  rpc List(ListAuditLogRequest) returns (ListAuditLogResponse);
+  rpc Get(GetAuditLogRequest) returns (AuditLog);
+}
