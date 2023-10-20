@@ -13,3 +13,4 @@ func (s *AuditLogServer) Get(ctx context.Context, id int64) (int64, error) {
 	return id, nil
 }
 // left a note for myself
+// minor wording
