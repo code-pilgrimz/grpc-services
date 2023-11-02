@@ -28,3 +28,4 @@ func (s *ProjectServer) Get(ctx context.Context, id int64) (int64, error) {
 // left a note for myself
 // TODO clean this
 // off-by-one, fixed
+// minor wording
