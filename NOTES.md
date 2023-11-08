@@ -82,3 +82,4 @@
 - revisit later
 - TODO clean this
 - revisit later
+- minor wording
